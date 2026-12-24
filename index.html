@@ -223,12 +223,13 @@
 
   .download{
     position:relative;max-width:820px;margin-inline:auto;
-    display:flex;align-items:center;gap:28px;
+    display:flex;flex-direction:column;gap:26px;
     border:1px solid var(--line);border-radius:4px;
     background:radial-gradient(520px 220px at 12% 0%,rgba(92,72,28,.28),transparent 70%),linear-gradient(180deg,var(--panel),#0a0b0f);
-    padding:38px 40px;
+    padding:38px 40px 32px;
   }
   .download::before{content:"";position:absolute;inset:6px;border:1px solid rgba(217,169,63,.16);border-radius:3px;pointer-events:none}
+  .download .dl-head{display:flex;align-items:center;gap:28px}
 
   .download .dl-icon{
     flex:0 0 auto;width:64px;height:64px;display:grid;place-items:center;
@@ -238,19 +239,24 @@
   .download .dl-copy{flex:1 1 auto;min-width:0}
   .download h3{font-family:var(--serif);font-size:1.22rem;letter-spacing:.05em;margin:0 0 7px;line-height:1.4}
   .download p{margin:0;color:var(--ink-2);font-size:.97rem;text-wrap:pretty}
+  .download .dl-actions{
+    position:relative;z-index:1;display:flex;gap:14px;
+  }
   .download .dl-button{
-    position:relative;z-index:1;flex:0 0 auto;text-align:center;text-decoration:none;
-    font-family:var(--serif);font-weight:900;letter-spacing:.12em;font-size:1.12rem;
+    flex:1 1 0;min-width:0;min-height:64px;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;text-decoration:none;text-wrap:balance;
+    font-family:var(--serif);font-weight:900;letter-spacing:.08em;font-size:1.05rem;line-height:1.35;
     color:#171106;border:1px solid #f0d27c;
     background:linear-gradient(180deg,#f5d67e,#d9a93f 55%,#b58228);
-    padding:16px 30px;border-radius:3px;
+    padding:16px 18px;border-radius:3px;
     box-shadow:0 6px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.45);
   }
   .download .dl-button:hover{background:linear-gradient(180deg,#ffe08d,#e4b84f 55%,#c29232)}
   .download .dl-button:focus-visible{outline:3px solid var(--gold-bright);outline-offset:4px}
-  .download .dl-button small{
-    display:block;margin-top:5px;font-family:var(--sans);font-weight:700;
-    letter-spacing:.02em;font-size:.82rem;color:#3d2c08;
+  .download .dl-note{
+    position:relative;z-index:1;text-align:center;
+    color:var(--ink-2);font-size:.95rem;
   }
 
   .notice{
@@ -313,7 +319,10 @@
     .hero-panel h2{font-size:1.62rem;margin-bottom:16px}
     .hero-panel li{font-size:1.16rem;padding-block:6px}
     .notice{padding:40px 22px 36px}
-    .download{flex-direction:column;text-align:center;gap:24px;padding:38px 24px 34px}
+    .download{text-align:center;gap:24px;padding:38px 24px 30px}
+    .download .dl-head{flex-direction:column;gap:24px}
+    .download .dl-actions{flex-direction:column}
+    .download .dl-button{width:100%;flex:none}
   }
 </style>
 <link rel="icon" type="image/jpeg" href="og-image.jpg" />
@@ -476,14 +485,20 @@
       <div class="rule"><i></i></div>
     </div>
     <div class="download">
-      <div class="dl-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6.5 10 5.5 5.5L17.5 10"/><path d="M4 20h16"/></svg>
+      <div class="dl-head">
+        <div class="dl-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6.5 10 5.5 5.5L17.5 10"/><path d="M4 20h16"/></svg>
+        </div>
+        <div class="dl-copy">
+          <h3>CLIENT MuHaNoi2</h3>
+          <p>Client MuHaNoi2 đã mở tải. Bấm một trong hai nút TẢI GAME bên dưới để tải bản game chính thức. Open Test: 10h ngày 25/12/2026 — Open chính thức: 19h ngày 26/12/2026.</p>
+        </div>
       </div>
-      <div class="dl-copy">
-        <h3>CLIENT MuHaNoi2</h3>
-        <p>Client MuHaNoi2 đã mở tải. Bấm nút TẢI GAME để tải bản game chính thức. Open Test: 10h ngày 25/12/2026 — Open chính thức: 19h ngày 26/12/2026.</p>
+      <div class="dl-actions">
+        <a class="dl-button" href="https://mega.nz/file/XyoTmRYD#_5UjibQ-0WCmyZR5hvDy-JInVeC5QVA_qhKyFltf1p0" target="_blank" rel="noopener">TẢI GAME — Link Mega</a>
+        <a class="dl-button" href="https://drive.google.com/file/d/1xodU0kkH6q4BXb6c9X3mCNXgfgJJC3Ym/view?usp=drive_link" target="_blank" rel="noopener">TẢI GAME — Link Google Drive</a>
       </div>
-      <a class="dl-button" href="https://mega.nz/file/XyoTmRYD#_5UjibQ-0WCmyZR5hvDy-JInVeC5QVA_qhKyFltf1p0" target="_blank" rel="noopener">TẢI GAME<small>Client MuHaNoi2</small></a>
+      <p class="dl-note">Chọn 1 trong 2 link để tải Client MuHaNoi2.</p>
     </div>
   </section>
 
